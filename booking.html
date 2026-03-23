@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking — Pastorelli</title>
+<meta name="description" content="Book a tattoo session with Pastorelli. Blackout, neo-tribal, and geometric blackwork.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">PASTORELLI</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="tattoos.html">Tattoos</a></li>
+    <li><a href="booking.html" class="active">Booking</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+  </ul>
+</nav>
+
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title fade-up">BOOK A SESSION</h1>
+    <div class="divider divider-center"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="booking-layout fade-up">
+
+      <!-- Form -->
+      <div class="booking-form-wrap">
+        <form action="https://formspree.io/f/placeholder" method="POST" class="booking-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label for="instagram">Instagram Handle</label>
+            <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+          </div>
+          <div class="form-group">
+            <label for="placement">Placement</label>
+            <input type="text" id="placement" name="placement" required placeholder="e.g. Full sleeve, leg piece, back">
+          </div>
+          <div class="form-group">
+            <label for="size">Approximate Size</label>
+            <select id="size" name="size">
+              <option value="">Select size</option>
+              <option value="half-sleeve">Half Sleeve</option>
+              <option value="full-sleeve">Full Sleeve</option>
+              <option value="leg-piece">Leg Piece</option>
+              <option value="back-piece">Back Piece</option>
+              <option value="chest">Chest Panel</option>
+              <option value="other">Other / Full Coverage</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="description">Describe Your Vision</label>
+            <textarea id="description" name="description" rows="5" required placeholder="Tell me about the piece you want. Style references, coverage goals, any existing work to incorporate..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="reference">Reference Images</label>
+            <p class="form-hint">DM reference photos to <a href="https://instagram.com/pastorelli_tattoo" target="_blank" rel="noopener">@pastorelli_tattoo</a> on Instagram after submitting this form.</p>
+          </div>
+          <button type="submit" class="btn btn-large btn-full">Submit Booking Request</button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="booking-info">
+        <div class="info-card">
+          <h3>Deposit &amp; Policy</h3>
+          <ul>
+            <li>A <strong>non-refundable deposit</strong> is required to secure your appointment</li>
+            <li>Deposit amount is determined after consultation</li>
+            <li>Deposit applies toward your session total</li>
+            <li>48-hour cancellation/reschedule policy</li>
+            <li>No-shows forfeit their deposit</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>What to Expect</h3>
+          <ul>
+            <li>Consultation via DM or email before booking</li>
+            <li>Custom designs — no flash, no repeats</li>
+            <li>Large-scale work may require multiple sessions</li>
+            <li>Travel bookings available — inquire for guest spots</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Location</h3>
+          <p>Based in <strong>Florida</strong></p>
+          <p>Available for travel &amp; guest spots nationwide</p>
+          <p class="mt-1"><a href="https://instagram.com/pastorelli_tattoo" target="_blank" rel="noopener" class="btn-text">DM on Instagram &rarr;</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-logo">PASTORELLI</p>
+        <p class="footer-tagline">Blackout. Geometric. Tribal.</p>
+      </div>
+      <div>
+        <p class="footer-link"><a href="https://instagram.com/pastorelli_tattoo" target="_blank" rel="noopener">@pastorelli_tattoo</a></p>
+      </div>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="tattoos.html">Tattoos</a>
+        <a href="booking.html">Booking</a>
+        <a href="testimonials.html">Testimonials</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Pastorelli. All rights reserved.</p>
+      <p class="powered-by">Powered by <a href="https://eternowebstudio.com" target="_blank" rel="noopener">Eterno Web Studio</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

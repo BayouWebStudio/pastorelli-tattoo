@@ -1,0 +1,527 @@
+/* ============================================
+   PASTORELLI — Premium Tattoo Artist Site
+   Blackout. Geometric. Tribal. No Mercy.
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: #0A0A0A;
+  color: #F0ECE4;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #F0ECE4; text-decoration: none; transition: color 0.3s; }
+a:hover { color: #C0392B; }
+img { max-width: 100%; height: auto; display: block; }
+ul { list-style: none; }
+
+/* --- Grain Overlay --- */
+.grain {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999; opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* --- Container --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.text-center { text-align: center; }
+
+/* --- Typography --- */
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.08em; line-height: 1.1; text-transform: uppercase; }
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+p { margin-bottom: 1rem; }
+
+/* --- Accent --- */
+.accent { color: #8B1A1A; }
+
+/* --- Divider --- */
+.divider {
+  width: 80px; height: 2px; background: #8B1A1A; margin: 1.5rem 0;
+}
+.divider-center { margin-left: auto; margin-right: auto; }
+
+/* --- Section --- */
+.section { padding: 6rem 0; }
+.section-dark { background: #111111; }
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8B1A1A;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Navigation --- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1A1A1A;
+  transition: padding 0.3s;
+}
+.nav.scrolled { padding: 0.8rem 2rem; }
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: #F0ECE4;
+}
+.nav-logo:hover { color: #8B1A1A; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #666;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #F0ECE4; }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 100%;
+  height: 1px; background: #8B1A1A;
+}
+
+/* Hamburger */
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+.nav-toggle span {
+  display: block; width: 24px; height: 2px; background: #F0ECE4;
+  margin: 5px 0; transition: 0.3s;
+}
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* --- Hero --- */
+.hero {
+  position: relative; width: 100%; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  filter: brightness(0.35);
+}
+.hero-overlay {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 50%;
+  background: linear-gradient(transparent, #0A0A0A);
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 1.5rem; }
+.hero-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #8B1A1A;
+  margin-bottom: 1.5rem;
+}
+.hero-title { margin-bottom: 2rem; }
+.hero-title span { display: inline; }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.5rem;
+  border: 1px solid #8B1A1A;
+  color: #F0ECE4;
+  background: transparent;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #8B1A1A;
+  color: #F0ECE4;
+  box-shadow: 0 0 30px rgba(139, 26, 26, 0.3);
+}
+.btn-large { padding: 1.1rem 3.5rem; font-size: 1.1rem; }
+.btn-full { width: 100%; text-align: center; }
+.btn-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: #8B1A1A;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.btn-text:hover { color: #C0392B; border-bottom-color: #C0392B; }
+
+/* --- About Preview --- */
+.about-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+.about-preview h2 { margin-bottom: 1rem; }
+.about-preview-img img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+/* --- Gallery Grid (Home) --- */
+.gallery-grid {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.gallery-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: brightness(0.7);
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+.gallery-item::after {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(139, 26, 26, 0);
+  transition: background 0.4s;
+  pointer-events: none;
+}
+.gallery-item:hover::after {
+  background: rgba(139, 26, 26, 0.08);
+}
+
+/* --- Masonry (Tattoos page) --- */
+.masonry {
+  columns: 3;
+  column-gap: 0.75rem;
+  margin-top: 2rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.masonry-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: brightness(0.7);
+}
+.masonry-item:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.9);
+}
+.masonry-item::after {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  box-shadow: inset 0 0 40px rgba(139, 26, 26, 0);
+  transition: box-shadow 0.4s;
+  pointer-events: none;
+}
+.masonry-item:hover::after {
+  box-shadow: inset 0 0 40px rgba(139, 26, 26, 0.15);
+}
+
+/* --- Lightbox --- */
+.lightbox {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.95); z-index: 10000;
+  align-items: center; justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-size: 2.5rem; color: #F0ECE4; background: none; border: none; cursor: pointer;
+  transition: color 0.3s;
+}
+.lightbox-close:hover { color: #8B1A1A; }
+.lightbox-prev, .lightbox-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 3rem; color: #F0ECE4; background: none; border: none; cursor: pointer;
+  transition: color 0.3s; padding: 1rem;
+}
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+.lightbox-prev:hover, .lightbox-next:hover { color: #8B1A1A; }
+
+/* --- CTA Section --- */
+.cta-section { border-top: 1px solid #1A1A1A; border-bottom: 1px solid #1A1A1A; }
+.cta-title { margin-bottom: 1rem; }
+.cta-text { color: #666; max-width: 500px; margin: 0 auto 2rem; }
+
+/* --- About Page --- */
+.about-full {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.about-portrait img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+.about-name { margin-bottom: 0.25rem; }
+.about-aka {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: #8B1A1A;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.about-bio p { color: #ccc; }
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #8B1A1A;
+  display: block;
+}
+.stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+/* --- Page Header --- */
+.page-header {
+  padding-top: 10rem;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+.page-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: #666;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* --- Booking --- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.booking-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #666;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: #111;
+  border: 1px solid #1A1A1A;
+  color: #F0ECE4;
+  padding: 0.85rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  border-radius: 0;
+  transition: border-color 0.3s;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #8B1A1A;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #444; }
+.form-hint { font-size: 0.8rem; color: #666; }
+.form-hint a { color: #8B1A1A; }
+
+.info-card {
+  background: #111;
+  border: 1px solid #1A1A1A;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.info-card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+.info-card ul { padding-left: 0; }
+.info-card li {
+  font-size: 0.9rem;
+  color: #999;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #1A1A1A;
+}
+.info-card li:last-child { border-bottom: none; }
+.info-card p { color: #999; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.mt-1 { margin-top: 1rem; }
+
+/* --- Testimonials --- */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+.testimonial-card {
+  background: #111;
+  border: 1px solid #1A1A1A;
+  padding: 2.5rem;
+  transition: border-color 0.3s;
+}
+.testimonial-card:hover { border-color: #8B1A1A; }
+.testimonial-stars {
+  color: #8B1A1A;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+.testimonial-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #ccc;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.testimonial-author { border-top: 1px solid #1A1A1A; padding-top: 1rem; }
+.testimonial-name {
+  display: block;
+  font-weight: 500;
+  color: #F0ECE4;
+  font-size: 0.9rem;
+}
+.testimonial-piece {
+  display: block;
+  font-size: 0.75rem;
+  color: #666;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* --- Footer --- */
+.footer {
+  padding: 4rem 0 2rem;
+  border-top: 1px solid #1A1A1A;
+  margin-top: 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+}
+.footer-tagline { font-size: 0.8rem; color: #666; margin-top: 0.25rem; }
+.footer-link { font-size: 0.9rem; }
+.footer-link a { color: #8B1A1A; }
+.footer-link a:hover { color: #C0392B; }
+.footer-nav { display: flex; flex-direction: column; gap: 0.5rem; text-align: right; }
+.footer-nav a { font-size: 0.8rem; color: #666; letter-spacing: 0.1em; text-transform: uppercase; }
+.footer-nav a:hover { color: #F0ECE4; }
+.footer-bottom {
+  border-top: 1px solid #1A1A1A;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #444;
+}
+.powered-by a { color: #444; transition: color 0.3s; }
+.powered-by a:hover { color: #8B1A1A; }
+
+/* --- Fade-up Animation --- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 1024px) {
+  .about-full { grid-template-columns: 1fr; gap: 2rem; }
+  .about-portrait { max-width: 500px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .booking-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+    background: #0A0A0A; flex-direction: column; justify-content: center;
+    align-items: center; gap: 2rem;
+    transition: right 0.4s ease;
+    border-left: 1px solid #1A1A1A;
+  }
+  .nav-links.open { right: 0; }
+  .nav-toggle { display: block; z-index: 1001; }
+  .nav-links a { font-size: 1rem; }
+
+  .hero { min-height: 100vh; }
+  .hero-title { font-size: clamp(2rem, 10vw, 3.5rem); }
+
+  .about-preview { grid-template-columns: 1fr; gap: 2rem; }
+  .about-preview-img { order: -1; }
+
+  .gallery-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .masonry { columns: 2; }
+
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-nav { text-align: center; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .masonry { columns: 2; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .section { padding: 4rem 0; }
+}
